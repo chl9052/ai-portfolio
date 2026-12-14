@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>成语接龙·华文小助手</title>
+    <style>
+        /* 【手工修改1：样式段】改了背景色、字体和居中，让游戏更好看 */
+        body { background-color: #e0f7fa; font-family: 'Microsoft YaHei', sans-serif; text-align: center; padding-top: 50px; }
+        h1 { color: #006064; }
+        #box { font-size: 36px; font-weight: bold; color: #d84315; margin: 20px; padding: 10px; border: 3px dashed #ff9800; display: inline-block; border-radius: 10px;}
+        input { padding: 10px; font-size: 18px; width: 300px; border-radius: 5px; border: 1px solid #ccc; }
+        button { padding: 10px 20px; font-size: 18px; background-color: #008CBA; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background-color: #005f7a; }
+        #tip { font-size: 20px; margin: 15px; height: 30px; font-weight: bold;}
+        #score { font-size: 20px; color: #4caf50; font-weight: bold;}
+        #emoji { font-size: 50px; margin-top: 20px; height: 60px;} /* 新增：表情展示区 */
+    </style>
+</head>
+<body>
+    <h1>成语接龙·华文小助手</h1>
+    <div id="box">愚公移山</div>
+    <input id="ans" placeholder="接一个成语（首字=上一成语尾字）">
+    <button onclick="check()">提交</button>
+    <p id="tip"></p>
+    <p id="score">得分：0</p>
+    <div id="emoji">😊</div> <!-- 新增：用于展示情绪标签 -->
+
+    <script>
+        // 【手工修改3：逻辑段】扩充了成语库，并增加了情绪表情切换
+        let last = "山";
+        let score = 0;
+        let used = ["愚公移山"];
+        // 扩充的成语库（只要首尾能接上就行）
+        let validIdioms = ["山清水秀", "秀外慧中", "中流砥柱", "柱石之坚", "坚不可摧", "摧枯拉朽", "朽木不雕", "雕虫小技", "技高一筹", "筹谋画策"];
+
+        function check() {
+            let w = document.getElementById("ans").value.trim();
+            let tip = document.getElementById("tip");
+            let emoji = document.getElementById("emoji");
+
+            if(!w){ tip.innerText = "请输入一个成语"; emoji.innerText = "🤔"; tip.style.color="orange"; return; }
+            if(w.length < 4){ tip.innerText = "成语一般为4个字，请检查"; emoji.innerText = "🤔"; tip.style.color="orange"; return; }
+            if(used.indexOf(w) >= 0){ tip.innerText = "这个成语已经用过啦，换一个"; emoji.innerText = "🤔"; tip.style.color="orange"; return; }
+            
+            if(w[0] === last){          
+                score += 10;
+                used.push(w);
+                last = w[w.length - 1];   
+                document.getElementById("box").innerText = w;
+                tip.innerText = "✓ 接得非常棒！";
+                tip.style.color = "green";
+                document.getElementById("score").innerText = "得分：" + score;
+                emoji.innerText = "😄"; // 答对触发【鼓励】表情
+                document.getElementById("ans").value = "";
+            } else {
+                tip.innerText = "✗ 首字应为「" + last + "」";
+                tip.style.color = "red";
+                emoji.innerText = "😢"; // 答错触发【纠错】表情
+            }
+        }
+    </script>
+</body>
+</html>
