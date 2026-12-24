@@ -16,3 +16,9 @@ streamlit run app.py
 - 需要本地 `.env` 文件配置 `ZHIPU_API_KEY`，密钥不随仓库提交。
 - 当前主要演示作文批改和情绪标签；语音链路作为后续增强项。
 - 所有测试作文和素材均为自编/脱敏内容，未使用真实学生隐私数据。
+## 演示视频
+百度网盘链接：通过网盘分享的文件：capstone_demo.mp4
+链接: https://pan.baidu.com/s/1eWyqpfrFijpn28-yFxNKBQ?pwd=hfur 
+提取码： hfur
+-
+-
